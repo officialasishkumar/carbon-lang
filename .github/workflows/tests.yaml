@@ -22,7 +22,9 @@ concurrency:
 
 jobs:
   test:
-    name: ${{ matrix.config.name }} / ${{ matrix.runner }}
+    name:
+      Testing ${{ matrix.config.name != 'Default' && format('({0})',
+      matrix.config.name) || '' }} (${{ matrix.runner }})
     strategy:
       matrix:
         # Test a recent version of each supported OS.
